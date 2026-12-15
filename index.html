@@ -5,6 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Blood</title>
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
 
     <style>
         * {
@@ -122,6 +123,13 @@
         .username {
             font-size: 20px;
             color: white;
+        }
+
+        .telegram-username {
+            margin-top: 5px;
+            color: #999999;
+            font-size: 13px;
+            overflow-wrap: anywhere;
         }
 
         .profile-balance {
@@ -411,8 +419,11 @@
             <div class="profile-card">
 
                 <div class="profile-info">
-                    <div class="avatar"></div>
-                    <div class="username">@username</div>
+                    <div class="avatar" id="telegramAvatar"></div>
+                    <div>
+                        <div class="username" id="telegramName">Загрузка...</div>
+                        <div class="telegram-username" id="telegramUsername"></div>
+                    </div>
                 </div>
 
                 <div class="profile-balance">$0.00</div>
@@ -565,6 +576,40 @@
 </div>
 
 <script>
+
+    // Подключение данных пользователя Telegram
+    (function initTelegramProfile() {
+        const telegram = window.Telegram && window.Telegram.WebApp;
+
+        if (!telegram) {
+            document.getElementById('telegramName').textContent = 'Откройте через Telegram';
+            document.getElementById('telegramUsername').textContent = '';
+            return;
+        }
+
+        telegram.ready();
+        telegram.expand();
+
+        const user = telegram.initDataUnsafe && telegram.initDataUnsafe.user;
+
+        if (!user) {
+            document.getElementById('telegramName').textContent = 'Пользователь Telegram';
+            document.getElementById('telegramUsername').textContent = '';
+            return;
+        }
+
+        const fullName = [user.first_name, user.last_name].filter(Boolean).join(' ');
+        document.getElementById('telegramName').textContent = fullName || (user.username ? '@' + user.username : 'Пользователь Telegram');
+        document.getElementById('telegramUsername').textContent = user.username ? '@' + user.username : '';
+
+        if (user.photo_url) {
+            const avatar = document.getElementById('telegramAvatar');
+            avatar.style.backgroundImage = 'url("' + user.photo_url.replace(/["\\]/g, '') + '")';
+            avatar.style.backgroundSize = 'cover';
+            avatar.style.backgroundPosition = 'center';
+            avatar.style.backgroundColor = '#292929';
+        }
+    })();
 
     // Переключение страниц
 
