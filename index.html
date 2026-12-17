@@ -696,6 +696,143 @@
             *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
         }
 
+
+        /* Баннер бонусного пополнения на главной */
+        .topup-promo-banner {
+            position: relative;
+            display: block;
+            width: 100%;
+            margin: clamp(95px, 19vh, 175px) 0 105px;
+            padding: 18px 17px 16px;
+            overflow: hidden;
+            text-align: left;
+            color: #fff;
+            border: 1px solid rgba(255, 48, 77, .72);
+            border-radius: 20px;
+            background:
+                radial-gradient(ellipse at 92% 8%, rgba(229, 27, 56, .28), transparent 43%),
+                linear-gradient(125deg, rgba(48, 7, 17, .98), rgba(17, 10, 12, .98) 62%, rgba(35, 5, 13, .98));
+            box-shadow: 0 12px 32px rgba(0,0,0,.4), 0 0 24px rgba(229,27,56,.14), inset 0 1px rgba(255,255,255,.06);
+            cursor: pointer;
+            -webkit-tap-highlight-color: transparent;
+            transition: transform .16s ease, box-shadow .16s ease, border-color .16s ease;
+        }
+        .topup-promo-banner::before {
+            content: "%";
+            position: absolute;
+            right: 12px;
+            top: -25px;
+            color: rgba(255, 48, 77, .10);
+            font-size: 145px;
+            line-height: 1;
+            font-weight: 900;
+            pointer-events: none;
+        }
+        .topup-promo-banner:active {
+            transform: scale(.975);
+            border-color: #ff526b;
+            box-shadow: 0 0 28px rgba(229,27,56,.3);
+        }
+        .topup-banner-topline {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 8px;
+        }
+        .topup-banner-kicker {
+            color: #ff8798;
+            font-size: 9px;
+            font-weight: 800;
+            letter-spacing: 2px;
+        }
+        .topup-banner-bonus {
+            padding: 6px 10px;
+            border: 1px solid rgba(255, 65, 92, .6);
+            border-radius: 30px;
+            background: rgba(130, 0, 28, .34);
+            color: #ff526b;
+            font-size: 13px;
+            font-weight: 900;
+            white-space: nowrap;
+            box-shadow: 0 0 14px rgba(229,27,56,.16);
+        }
+        .topup-banner-title {
+            position: relative;
+            z-index: 1;
+            margin: 0 0 6px;
+            color: #fff;
+            font-size: 19px;
+            line-height: 1.2;
+            font-weight: 900;
+            letter-spacing: .3px;
+        }
+        .topup-banner-description {
+            position: relative;
+            z-index: 1;
+            margin: 0 0 14px;
+            color: #bdb0b3;
+            font-size: 11px;
+            line-height: 1.45;
+        }
+        .topup-banner-bottom {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+        .topup-banner-methods {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 7px;
+        }
+        .topup-method-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 7px 9px;
+            border: 1px solid rgba(255,255,255,.12);
+            border-radius: 9px;
+            background: rgba(0,0,0,.28);
+            color: #e7dfe1;
+            font-size: 10px;
+            font-weight: 700;
+        }
+        .topup-banner-cta {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            min-height: 36px;
+            padding: 0 12px;
+            border: 1px solid rgba(255, 100, 120, .6);
+            border-radius: 10px;
+            background: linear-gradient(135deg, #a90c31, #65091f);
+            color: #fff;
+            font-size: 10px;
+            font-weight: 900;
+            letter-spacing: .5px;
+            white-space: nowrap;
+            box-shadow: 0 5px 16px rgba(120,0,28,.28), inset 0 1px rgba(255,255,255,.12);
+        }
+        @media (hover: hover) {
+            .topup-promo-banner:hover {
+                transform: translateY(-3px);
+                border-color: #ff526b;
+                box-shadow: 0 16px 36px rgba(0,0,0,.48), 0 0 28px rgba(229,27,56,.22);
+            }
+        }
+        @media (max-width: 370px) {
+            .topup-promo-banner { padding: 15px 13px; }
+            .topup-banner-title { font-size: 17px; }
+            .topup-banner-cta { padding: 0 9px; font-size: 9px; }
+            .topup-method-chip { padding: 6px 7px; font-size: 9px; }
+        }
+
     </style>
 </head>
 
@@ -729,6 +866,29 @@
                 </div>
                 <div class="game-card" onclick="openGame()" role="button" tabindex="0" aria-label="Open COIN FLIP">
                     <img src="coin-flip.webp" alt="COIN FLIP">
+                </div>
+            </div>
+
+
+            <!-- Баннер пополнения с бонусом +10% -->
+            <div class="topup-promo-banner"
+                 role="button"
+                 tabindex="0"
+                 aria-label="Пополнить баланс через Telegram Stars или Crypto и получить бонус 10 процентов"
+                 onclick="openTopUp()"
+                 onkeydown="if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); openTopUp(); }">
+                <div class="topup-banner-topline">
+                    <span class="topup-banner-kicker">BLOOD BONUS</span>
+                    <span class="topup-banner-bonus">+10% BONUS</span>
+                </div>
+                <h3 class="topup-banner-title">GET MORE. PLAY MORE.</h3>
+                <p class="topup-banner-description">Пополняй баланс удобным способом и получай дополнительные 10% к сумме.</p>
+                <div class="topup-banner-bottom">
+                    <div class="topup-banner-methods">
+                        <span class="topup-method-chip">★ Telegram Stars</span>
+                        <span class="topup-method-chip">₿ Crypto</span>
+                    </div>
+                    <span class="topup-banner-cta">TOP UP NOW <span aria-hidden="true">›</span></span>
                 </div>
             </div>
 
